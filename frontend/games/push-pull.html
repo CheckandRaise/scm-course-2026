@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#95004d">
+  <title>推拉边界挑战 · 第6周供应链课堂</title>
+  <style>
+:root{--wine:#95004d;--wine-dark:#730039;--rose:#f3e7ec;--ink:#30232a;--muted:#786c74;--line:#e4dbdf;--paper:#faf8f5;--teal:#b14f65;--amber:#a57222;--blue:#6f4c7e}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}button,input,select,textarea{font:inherit}button{border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink);padding:10px 16px;font-weight:600;cursor:pointer}button:hover:not(:disabled){border-color:#b38a9d;background:#f9f2f5}button:disabled{opacity:.45;cursor:not-allowed}.primary{background:var(--wine);color:white;border-color:var(--wine)}.primary:hover:not(:disabled){background:var(--wine-dark)}.quiet{border-color:transparent;background:transparent;color:var(--muted)}.small{font-size:12px;padding:6px 10px}.danger{color:var(--wine)}input,select,textarea{border:1px solid #cec1c8;border-radius:8px;background:white;color:var(--ink);padding:10px 12px;max-width:100%;width:100%;min-width:0}textarea{resize:vertical;min-height:75px}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #c991aa;outline-offset:3px}a{color:var(--wine)}h1,h2,h3,p{margin:0}h1{font-size:36px;line-height:1.3;letter-spacing:-1px}h2{font-size:22px;line-height:1.4}h3{font-size:17px}p+p{margin-top:10px}.wrap{max-width:1200px;padding:0 28px;margin:auto;min-width:0}.topbar{background:white;border-bottom:1px solid var(--line)}.topinner{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:76px}.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);min-width:0}.brandmark{display:grid;place-items:center;width:38px;height:38px;background:var(--wine);color:white;border-radius:10px;font-weight:800;font-size:21px;flex-shrink:0}.brand b{display:block;font-size:18px;line-height:1.3}.brand small{display:block;color:var(--muted);font-size:11px}.topactions,.actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.connection{font-size:12px;color:var(--muted);white-space:nowrap}.connection.good{color:var(--teal)}.connection.bad{color:var(--wine)}.network-banner{background:#fcf0d9;color:#76541e;text-align:center;padding:10px 18px;font-size:13px}.hero{padding:34px 0 25px;display:flex;justify-content:space-between;gap:20px;align-items:center}.hero p{margin-top:10px;color:var(--muted);max-width:850px}.eyebrow{color:var(--wine);font-size:11px;font-weight:750;letter-spacing:1.6px;margin-bottom:8px}.helper{color:var(--muted);font-size:12px;margin-top:7px}.panel{border:1px solid var(--line);background:white;border-radius:16px;padding:24px;min-width:0}.sectionhead>button{white-space:nowrap;flex-shrink:0}.sectionhead{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-bottom:18px}.pill{display:inline-block;font-size:12px;font-weight:650;border-radius:30px;background:var(--rose);color:var(--wine);padding:4px 11px;white-space:nowrap}.pill.teal{background:#f7e5ed;color:var(--teal)}.pill.gray{background:#eeeae7;color:var(--muted)}.pill.amber{background:#faf0da;color:var(--amber)}.entry{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.8fr);gap:22px}.aside{background:#f4eeea}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.field label{display:block;font-weight:650;font-size:13px;margin-bottom:6px}.span2{grid-column:1/-1}.field input.code{font-size:24px;letter-spacing:5px;font-variant-numeric:tabular-nums}.formfoot{margin-top:20px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}.error{color:#ad1740;font-size:13px;margin-top:10px;min-height:1em}.tabs{display:flex;gap:8px;margin-bottom:20px}.tabs .active{background:var(--rose);border-color:#be94a8;color:var(--wine)}.steps{margin:18px 0 0;padding-left:23px}.steps li{padding-left:3px;margin:12px 0}.roomcode{font-size:42px;font-weight:750;letter-spacing:6px;color:var(--wine);font-variant-numeric:tabular-nums;line-height:1.25}.sharing{display:grid;grid-template-columns:.7fr 1.5fr;gap:28px;margin-bottom:20px}.shareline{display:flex;gap:8px;margin-top:9px}.shareline input{flex:1;font-size:14px}.shareline button{white-space:nowrap}.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 22px}.timeline div{border:1px solid var(--line);border-radius:10px;padding:10px 13px;background:#f3eee9;font-size:12px;color:var(--muted)}.timeline .active{background:var(--rose);border-color:#bc8aa1;color:var(--wine)}.timeline b{display:block;font-size:14px}.casepanel{margin-bottom:20px;border-top:4px solid var(--wine)}.casegrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:25px}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.stat{padding:14px;border:1px solid var(--line);border-radius:10px;min-width:0}.stat .label{color:var(--muted);font-size:12px}.stat b{display:block;font-size:29px;font-weight:650;line-height:1.45;font-variant-numeric:tabular-nums}.stat small{font-size:11px;color:var(--muted)}.stat.teal b{color:var(--teal)}.stat.wine b{color:var(--wine)}.hidden-demand{background:#f8f3f5;border:1px dashed #c5acb7;border-radius:12px;padding:17px;margin-top:15px;color:var(--muted)}.hidden-demand strong{color:var(--wine)}.notice{background:#faf2e3;border:1px solid #eadaba;color:#775720;padding:12px 15px;border-radius:10px;font-size:13px;margin:15px 0}.private{border-left:3px solid var(--wine);padding-left:10px;font-size:12px;color:var(--wine);margin:10px 0}.board{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:21px;align-items:start}.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:15px}.flow>div{border:1px solid var(--line);background:#f7f5f2;border-radius:9px;padding:11px 8px;font-size:12px;text-align:center}.flow b{display:block;color:var(--wine)}.flow .boundary{background:var(--rose);border-color:#c59cad}.preview{margin-top:18px;border-top:1px solid var(--line);padding-top:18px}.preview .stats{grid-template-columns:repeat(2,minmax(0,1fr))}.costrow{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid #eee5e9;font-size:13px}.costrow strong{font-variant-numeric:tabular-nums;white-space:nowrap}.costrow.total{font-weight:700;color:var(--wine)}.costrow.total strong{font-size:19px}.capacitynote{font-size:13px;color:var(--teal);margin-top:12px}.mutedbox{background:#f7f4f2;border-radius:10px;padding:14px;font-size:13px;margin-top:15px}.locked{background:#faf0f4;border:1px solid #e5c4d3;border-radius:10px;padding:18px;margin-bottom:17px}.locked strong{color:var(--teal)}.teamgrid{display:grid;grid-template-columns:1fr 1fr;gap:17px;margin-top:20px}.team{padding:20px}.teamhead{display:flex;justify-content:space-between;align-items:start;gap:10px;margin-bottom:14px}.members{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}.member{font-size:12px;border:1px solid var(--line);border-radius:9px;padding:7px 9px;display:flex;align-items:center;gap:6px;min-width:0;overflow-wrap:anywhere}.dot{width:6px;height:6px;border-radius:50%;background:#cbbfc5;flex-shrink:0}.dot.online{background:var(--teal)}.teamactions{display:flex;gap:7px;flex-wrap:wrap;margin-top:15px}.team details{border-top:1px solid var(--line);margin-top:15px;padding-top:12px}.team summary{font-size:12px;color:var(--muted);cursor:pointer}.scrolltable{overflow-x:auto;margin-top:15px;max-width:100%}table{border-collapse:collapse;width:100%;font-size:12px;white-space:nowrap}th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:right;font-variant-numeric:tabular-nums}th:first-child,td:first-child{text-align:left}th{background:#f8f4f6;color:var(--muted);font-weight:650}.roomlist{margin-top:25px;display:grid;gap:10px}.roomitem{display:flex;justify-content:space-between;gap:12px;align-items:center;border:1px solid var(--line);padding:13px;border-radius:10px}.roomitem p{font-size:12px;color:var(--muted)}.resultsection{margin-top:20px}.resultcards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px}.chart{display:block;width:100%;height:auto;max-height:220px;margin-top:13px}.legend{display:flex;gap:13px;flex-wrap:wrap;font-size:11px;color:var(--muted);margin-top:14px}.legend i{display:inline-block;height:8px;width:13px;border-radius:2px;margin-right:4px}.allocation{display:grid;grid-template-columns:1fr 1fr;gap:14px}.allocation input{font-size:25px;font-weight:650;text-align:center}.allocation label{color:var(--wine)}.waiting{text-align:center;padding:35px 20px}.waiting p{color:var(--muted);margin:12px auto 20px;max-width:650px}.compare{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:16px 0}.compare>div{background:#f9f3f6;border:1px solid var(--line);padding:18px;border-radius:12px}.compare strong{display:block;font-size:25px;color:var(--wine)}.footer{padding-top:28px;padding-bottom:25px;text-align:center;font-size:11px;color:#92848c}.loading{padding:70px 15px;text-align:center;color:var(--muted)}.hidden{display:none!important}.toast{position:fixed;left:50%;bottom:25px;transform:translateX(-50%);padding:12px 20px;border-radius:10px;background:#321d29;color:white;z-index:50;max-width:90vw;box-shadow:0 5px 25px #321d2922;font-size:13px}dialog{padding:0;border:1px solid var(--line);border-radius:16px;width:calc(100% - 30px);max-width:750px;max-height:88vh;overflow:auto}dialog::backdrop{background:#321d296b}.dialoghead{display:flex;justify-content:space-between;gap:15px;align-items:center;border-bottom:1px solid var(--line);padding:17px 23px;position:sticky;top:0;background:white}.dialoghead h2{font-size:21px}.dialogbody{padding:23px;font-size:14px}.dialogbody li{margin:9px 0}
+@media(max-width:850px){.entry,.board,.casegrid{grid-template-columns:1fr}.teamgrid{grid-template-columns:1fr}.wrap{padding:0 20px}.hero h1{font-size:31px}.sharing{grid-template-columns:1fr}.brand small{display:none}.panel{padding:21px}.resultcards{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.wrap{padding:0 13px}.topinner{min-height:68px;gap:8px}.brand{gap:7px}.brandmark{width:29px;height:29px;font-size:17px}.brand b{font-size:14px;white-space:nowrap}.topactions{gap:2px;justify-content:flex-end}.topactions .small{padding:5px 6px;font-size:11px}.connection{font-size:10px}.hero{padding-top:25px;align-items:start}.hero h1{font-size:26px}.hero>.pill{display:none}.hero p{font-size:13px}.formgrid{grid-template-columns:1fr}.span2{grid-column:auto}.panel{padding:17px}.stats{gap:6px}.stat{padding:10px 7px}.stat b{font-size:24px}.casepanel .stat b{font-size:21px;white-space:nowrap}.stat .label{font-size:11px}.stat small{font-size:10px}.shareline{flex-wrap:wrap}.shareline input{flex-basis:100%}.sectionhead{align-items:start}.sectionhead h2{font-size:21px}.roomcode{font-size:35px}.timeline{gap:5px}.timeline div{padding:8px 5px;font-size:10px;text-align:center}.timeline b{font-size:12px}.flow{gap:5px}.flow>div{padding:9px 4px;font-size:10px}.compare{grid-template-columns:1fr}.member{font-size:11px}.dialoghead h2{font-size:18px}.allocation{gap:10px}}
+@media print{.topbar,.footer,.actions,.teamactions,.sharing,.toast,#networkBanner,button{display:none!important}.wrap{max-width:none;padding:0}.panel{border:0;padding:10px 0;break-inside:avoid}.hero{padding:10px 0}.scrolltable{overflow:visible}body{background:white;font-size:11px}.resultcards{grid-template-columns:repeat(4,1fr)}.chart{max-height:180px}}
+
+</style>
+  
+</head>
+<body>
+  <header class="topbar"><div class="wrap topinner"><a class="brand" href="./push-pull.html"><span class="brandmark">P</span><span><b>推拉边界挑战</b><small>第6周 · 库存放在哪一步？</small></span></a><div class="topactions"><span id="connection" class="connection">连接中</span><button id="identityButton" class="quiet small hidden" type="button">切换身份</button><button id="rulesButton" class="quiet small" type="button">玩法说明</button></div></div></header>
+  <div id="networkBanner" class="network-banner hidden" role="status"></div>
+  <main id="app" class="wrap"><div class="loading">正在准备课堂……</div></main>
+  <footer class="wrap footer"><a href="../">返回课程首页</a> · 所有需求、成本和产能均为课堂模拟，各季独立，不是企业经营数据。<span id="offlineNotice"> 网络故障时，由教师打开文件夹中的离线备份。</span></footer>
+  <dialog id="rulesDialog"><div class="dialoghead"><h2>推拉边界怎样改变决策</h2><button id="closeRules" type="button" class="quiet">关闭 ×</button></div><div class="dialogbody">
+    <p>全组协商一套方案，由一位组长操作；观察员实时观看同组数据。共4个独立销售季：预测备货 → 订单揭示 → 按期履约 → 结算复盘。</p>
+    <ol><li>订单揭示前，只能看到预测、预测范围和交付期限。选择预备原材料、通用半成品或成品，也可不备货；数量上限200件。</li><li>原材料每件准备10，交付时加工配置8；半成品准备14、配置4；成品准备18、配置0。只有原材料和半成品需要预留配置产能。</li><li>每个配置批次耗时2天，产能40／80／120件的每季预留费为0／100／240。原材料额外加工4天；半成品无需这4天。成品的A/B配比在揭示订单前锁定。</li><li>常规配送2天、每件2；加急配送1天、每件5。真实需求揭示后，选择A/B实际交付数量和配送方式，必须满足需求、备货、成品配比和交期产能约束。</li><li>未按期满足的顾客订单流失，每件损失40；未用备货没有残值，每件另收处置费2。没有收入项，不重复计采购费。</li><li>各季库存与产能重置，不延期、不跨季结转。总按期满足率90%是服务门槛，与金额分别评价；成本最低但服务不达标的方案不能直接判优。</li></ol>
+    <div class="notice">固定规则建议只使用当前可见信息，不是人工智能。结束后的同需求重玩是练习，包含记忆和学习效应，不能解释为因果实验。</div>
+    <p class="helper">学生备货数据由教师统一揭示后才出现真实需求。教师可补齐尚未提交的决策，已经锁定的方案会保留，并在复盘标明辅助次数。联网与离线使用同一游戏规则，但进度分别保存。</p>
+  </div></dialog>
+  <div id="toast" class="toast hidden" role="alert"></div>
+<script>
+/* 推拉边界挑战：课堂模拟引擎。无网络依赖，所有金额均为课堂数值。 */
+(function (root, factory) {
+  'use strict';
+  if (typeof module === 'object' && module.exports) module.exports = factory();
+  else root.BoundaryEngine = factory();
+}(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  'use strict';
+  const constants = deepFreeze({
+    buffers: [
+      { id: 'raw', name: '原料缓冲', preparedUnitCost: 10, configurationUnitCost: 8, baseDays: 4 },
+      { id: 'generic', name: '通用半成品缓冲', preparedUnitCost: 14, configurationUnitCost: 4, baseDays: 0 },
+      { id: 'finished', name: '成品缓冲', preparedUnitCost: 18, configurationUnitCost: 0, baseDays: 0 },
+      { id: 'none', name: '全部等订单后再准备', preparedUnitCost: 0, configurationUnitCost: 0, baseDays: 34 }
+    ],
+    capacities: [{ units: 40, fixedCost: 0 }, { units: 80, fixedCost: 100 }, { units: 120, fixedCost: 240 }],
+    shipping: [{ id: 'standard', name: '标准配送', days: 2, unitCost: 2 }, { id: 'express', name: '加急配送', days: 1, unitCost: 5 }],
+    disposalUnitCost: 2, shortageUnitCost: 40, maxQuantity: 200, serviceTarget: 0.9,
+    configurationDays: 2, procurementDays: 30, genericProcessingDays: 4
+  });
+  const COST_KEYS = ['preparation', 'configuration', 'reservation', 'shipping', 'disposal', 'shortage', 'total'];
+  function deepFreeze(value) {
+    Object.freeze(value);
+    for (const key of Object.keys(value)) if (value[key] && typeof value[key] === 'object') deepFreeze(value[key]);
+    return value;
+  }
+  function record(value, label) {
+    if (!value || typeof value !== 'object' || Array.isArray(value)) throw new Error(label + '格式不正确。');
+    return value;
+  }
+  function integer(value, min, max, label) {
+    if (typeof value !== 'number' || !Number.isSafeInteger(value) || value < min || value > max) {
+      throw new Error(label + '必须是' + min + '至' + max + '之间的整数。');
+    }
+    return value;
+  }
+  function text(value, maximum, label, optional) {
+    if (value === undefined && optional) return '';
+    if (typeof value !== 'string') throw new Error(label + '必须是文字。');
+    const normalized = value.trim();
+    if (normalized.length > maximum) throw new Error(label + '不能超过' + maximum + '字。');
+    return normalized;
+  }
+  function enumValue(value, allowed, label) {
+    if (!allowed.includes(value)) throw new Error(label + '不在可选范围内。');
+    return value;
+  }
+  function normalizeCase(value, requireActual) {
+    record(value, '销售季');
+    const f = record(value.forecast, '需求预测');
+    const forecast = {
+      a: integer(f.a, 0, constants.maxQuantity, 'A款预测'),
+      b: integer(f.b, 0, constants.maxQuantity, 'B款预测'),
+      total: integer(f.total, 0, constants.maxQuantity, '总需求预测'),
+      low: integer(f.low, 0, constants.maxQuantity, '预测下限'),
+      high: integer(f.high, 0, constants.maxQuantity, '预测上限')
+    };
+    if (forecast.a + forecast.b !== forecast.total) throw new Error('A、B款预测之和必须等于总预测。');
+    if (forecast.low > forecast.total || forecast.high < forecast.total) throw new Error('预测区间必须包含总需求预测。');
+    const result = {
+      id: integer(value.id, 1, 4, '销售季编号'),
+      title: text(value.title, 80, '销售季名称', false),
+      description: text(value.description, 500, '销售季说明', false),
+      deadline: integer(value.deadline, 1, 365, '顾客可等待天数'),
+      forecast: forecast
+    };
+    if (value.actual !== undefined) {
+      const actual = record(value.actual, '实际订单');
+      result.actual = {
+        a: integer(actual.a, 0, constants.maxQuantity, 'A款实际订单'),
+        b: integer(actual.b, 0, constants.maxQuantity, 'B款实际订单')
+      };
+      if (result.actual.a + result.actual.b > constants.maxQuantity) throw new Error('实际总订单不能超过200件。');
+    } else if (requireActual) throw new Error('实际订单尚未揭示，不能计算履约结果。');
+    return result;
+  }
+  function createCases(seed) {
+    integer(seed, 0, 4294967295, '场景种子');
+    let state = seed >>> 0;
+    function random() {
+      state = (state + 0x6D2B79F5) >>> 0;
+      let t = state;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    }
+    const specs = [
+      { title: '第一季：充足等待，先保留选择', description: '顾客可等9天。总量预测较稳定，具体款式可能偏离预测；比较原料与半成品的提前承诺和产能。', deadline: 9, total: 80, actualTotal: 80, share: 0.68 },
+      { title: '第二季：五天承诺，配置不能拖', description: '顾客可等5天。通用半成品可能保留款式选择，但需要在有限时间内完成配置。', deadline: 5, total: 80, actualTotal: 80, share: 0.75 },
+      { title: '第三季：两天急单，提前锁定款式', description: '顾客只等2天。按单配置来不及；成品能响应，却可能出现款式错配。', deadline: 2, total: 80, actualTotal: 80, share: 0.65 },
+      { title: '第四季：旺季增长，服务还要看产能', description: '顾客可等5天。总需求可能接近预测上限，需要一起检查准备量、配置能力和配送方式。', deadline: 5, total: 100, actualTotal: 120, share: 0.7 }
+    ];
+    return specs.map(function (spec, index) {
+      const actualTotal = spec.actualTotal + Math.floor(random() * 9) - 4;
+      const sign = random() < 0.5 ? -1 : 1;
+      const aShare = sign > 0 ? spec.share : 1 - spec.share;
+      const a = Math.round(actualTotal * aShare);
+      return {
+        id: index + 1, title: spec.title, description: spec.description, deadline: spec.deadline,
+        forecast: { a: spec.total / 2, b: spec.total / 2, total: spec.total, low: spec.total - 20, high: index === 3 ? 130 : spec.total + 20 },
+        actual: { a: a, b: actualTotal - a }
+      };
+    });
+  }
+  function publicCase(value, reveal) {
+    const result = normalizeCase(value, false);
+    if (reveal !== true) delete result.actual;
+    return result;
+  }
+  function normalizePlan(value) {
+    record(value, '准备方案');
+    const buffer = enumValue(value.buffer, constants.buffers.map(x => x.id), '缓冲位置');
+    const quantity = integer(value.quantity, 0, constants.maxQuantity, '准备数量');
+    const stockA = integer(value.stockA, 0, quantity, 'A款成品准备量');
+    const selectedCapacity = enumValue(value.capacity, [40, 80, 120], '每批配置能力');
+    if (buffer === 'none' && (quantity !== 0 || stockA !== 0)) throw new Error('全部等单方案不能有订单前准备量。');
+    return { buffer: buffer, quantity: quantity, stockA: buffer === 'finished' ? stockA : 0,
+      capacity: buffer === 'finished' || buffer === 'none' ? 40 : selectedCapacity,
+      reason: text(value.reason, 200, '准备理由', true) };
+  }
+  function shippingOption(value) {
+    const id = value === undefined ? 'standard' : value;
+    enumValue(id, ['standard', 'express'], '配送方式');
+    return constants.shipping.find(x => x.id === id);
+  }
+  function capacity(planValue, caseValue, shippingValue) {
+    const plan = normalizePlan(planValue);
+    const c = normalizeCase(caseValue, false);
+    const shipping = shippingOption(shippingValue);
+    const buffer = constants.buffers.find(x => x.id === plan.buffer);
+    const configurable = plan.buffer === 'raw' || plan.buffer === 'generic';
+    const requiresConfiguration = plan.buffer !== 'finished';
+    const batches = requiresConfiguration ? Math.max(0, Math.floor((c.deadline - shipping.days - buffer.baseDays) / constants.configurationDays)) : 0;
+    const productionAllowance = configurable ? plan.capacity * batches : null;
+    let maxUnits = configurable ? Math.min(plan.quantity, productionAllowance) :
+      plan.buffer === 'finished' && shipping.days <= c.deadline ? plan.quantity : 0;
+    if (c.actual) maxUnits = Math.min(maxUnits, c.actual.a + c.actual.b);
+    return { shippingDays: shipping.days, baseDays: buffer.baseDays,
+      firstDeliveryDays: buffer.baseDays + (requiresConfiguration ? constants.configurationDays : 0) + shipping.days,
+      maxUnits: maxUnits, batches: batches, capacityUnits: productionAllowance, capacityUnitsPerBatch: plan.capacity };
+  }
+  function normalizeFulfillment(planValue, caseValue, value) {
+    const plan = normalizePlan(planValue);
+    const c = normalizeCase(caseValue, true);
+    record(value, '履约方案');
+    const a = integer(value.a, 0, constants.maxQuantity, 'A款交付量');
+    const b = integer(value.b, 0, constants.maxQuantity, 'B款交付量');
+    const shipping = shippingOption(value.shipping).id;
+    const reason = text(value.reason, 200, '履约理由', true);
+    if (a > c.actual.a || b > c.actual.b) throw new Error('交付量不能超过对应款式的实际订单。');
+    if (a + b > plan.quantity) throw new Error('总交付量不能超过订单前准备数量。');
+    if (plan.buffer === 'finished' && (a > plan.stockA || b > plan.quantity - plan.stockA)) {
+      throw new Error('成品只能交付已准备的对应款式，A、B款不能互换。');
+    }
+    const info = capacity(plan, c, shipping);
+    if (a + b > info.maxUnits) throw new Error('交付量超过交期内可完成数量，请检查配置批次、产能和配送时间。');
+    return { a: a, b: b, shipping: shipping, reason: reason };
+  }
+  function suggestPlan(caseValue) {
+    const c = normalizeCase(caseValue, false);
+    const buffer = c.deadline <= 2 ? 'finished' : c.deadline >= 8 ? 'raw' : 'generic';
+    const quantity = c.forecast.total;
+    let selectedCapacity = quantity > 80 ? 120 : quantity > 40 ? 80 : 40;
+    const plan = { buffer: buffer, quantity: quantity, stockA: buffer === 'finished' ? c.forecast.a : 0,
+      capacity: selectedCapacity, reason: '课堂固定规则：按预测总量准备，先检查顾客等待时间；这不是最优方案。' };
+    return normalizePlan(plan);
+  }
+  function proportional(aDemand, bDemand, maximum) {
+    const total = aDemand + bDemand;
+    const served = Math.min(maximum, total);
+    if (!total || !served) return { a: 0, b: 0 };
+    const exactA = served * aDemand / total;
+    const exactB = served * bDemand / total;
+    let a = Math.floor(exactA);
+    let b = Math.floor(exactB);
+    let left = served - a - b;
+    while (left > 0) {
+      if (a < aDemand && (b >= bDemand || exactA - a >= exactB - b)) a++;
+      else b++;
+      left--;
+    }
+    return { a: a, b: b };
+  }
+  function suggestFulfillment(planValue, caseValue, shippingValue) {
+    const plan = normalizePlan(planValue);
+    const c = normalizeCase(caseValue, true);
+    const shipping = shippingOption(shippingValue).id;
+    const info = capacity(plan, c, shipping);
+    const demandA = plan.buffer === 'finished' ? Math.min(c.actual.a, plan.stockA) : c.actual.a;
+    const demandB = plan.buffer === 'finished' ? Math.min(c.actual.b, plan.quantity - plan.stockA) : c.actual.b;
+    const allocation = proportional(demandA, demandB, info.maxUnits);
+    return normalizeFulfillment(plan, c, { a: allocation.a, b: allocation.b, shipping: shipping,
+      reason: '课堂固定规则：在库存、交期和产能允许范围内，按可服务需求比例分配。' });
+  }
+  function mismatchCount(plan, demand) {
+    if (plan.buffer !== 'finished') return 0;
+    const spareA = Math.max(0, plan.stockA - demand.a);
+    const spareB = Math.max(0, plan.quantity - plan.stockA - demand.b);
+    const lackA = Math.max(0, demand.a - plan.stockA);
+    const lackB = Math.max(0, demand.b - (plan.quantity - plan.stockA));
+    return Math.min(spareA, lackB) + Math.min(spareB, lackA);
+  }
+  function evaluate(planValue, caseValue, fulfillmentValue) {
+    const plan = normalizePlan(planValue);
+    const c = normalizeCase(caseValue, true);
+    const fulfillment = normalizeFulfillment(plan, c, fulfillmentValue);
+    const info = capacity(plan, c, fulfillment.shipping);
+    const buffer = constants.buffers.find(x => x.id === plan.buffer);
+    const selectedCapacity = constants.capacities.find(x => x.units === plan.capacity);
+    const shipping = shippingOption(fulfillment.shipping);
+    const demandTotal = c.actual.a + c.actual.b;
+    const delivered = fulfillment.a + fulfillment.b;
+    const shortage = demandTotal - delivered;
+    const unused = plan.quantity - delivered;
+    const costs = {
+      preparation: plan.quantity * buffer.preparedUnitCost,
+      configuration: delivered * buffer.configurationUnitCost,
+      reservation: plan.buffer === 'raw' || plan.buffer === 'generic' ? selectedCapacity.fixedCost : 0,
+      shipping: delivered * shipping.unitCost,
+      disposal: unused * constants.disposalUnitCost,
+      shortage: shortage * constants.shortageUnitCost
+    };
+    costs.total = Object.values(costs).reduce((sum, x) => sum + x, 0);
+    const onTimeRate = demandTotal === 0 ? 1 : delivered / demandTotal;
+    const mismatch = mismatchCount(plan, c.actual);
+    const explanation = [
+      '顾客最多等待' + c.deadline + '天；首批最早' + info.firstDeliveryDays + '天送达。',
+      (info.capacityUnits === null ? '成品不需要订单后配置。' : '交期内可完成' + info.batches + '批配置，产能上限' + info.capacityUnits + '件。'),
+      '交付' + delivered + '件，未满足' + shortage + '件，剩余准备物料' + unused + '件。',
+      '按时满足率' + (onTimeRate * 100).toFixed(1) + '%，' + (onTimeRate >= constants.serviceTarget ? '达到' : '未达到') + '90%课堂服务目标。',
+      '所有金额都是课堂模拟。未按约满足的订单流失；剩余物料无残值，本季结束处置，不跨季结转。'
+    ];
+    if (plan.buffer === 'none') explanation[1] = '全部等单需采购30天、通用加工4天，再配置和配送；本游戏各季承诺内无法履约。';
+    if (mismatch) explanation.push('有' + mismatch + '件款式错配：一款成品剩余时，另一款仍缺货。');
+    return { plan: plan, fulfillment: fulfillment, demand: { a: c.actual.a, b: c.actual.b }, demandTotal: demandTotal,
+      delivered: delivered, shortage: shortage, unused: unused, onTimeRate: onTimeRate, mismatch: mismatch,
+      capacityInfo: info, costs: costs, explanation: explanation };
+  }
+  function summarize(history) {
+    if (!Array.isArray(history)) throw new Error('历史记录必须是列表。');
+    const summary = { totalCost: 0, totalDemand: 0, delivered: 0, onTimeRate: 1, shortage: 0, unused: 0, mismatch: 0, assisted: 0,
+      costs: { preparation: 0, configuration: 0, reservation: 0, shipping: 0, disposal: 0, shortage: 0, total: 0 } };
+    const seasons = new Set();
+    for (const entry of history) {
+      record(entry, '历史记录');
+      const season = integer(entry.season, 1, 4, '历史销售季');
+      if (seasons.has(season)) throw new Error('历史销售季不能重复。');
+      seasons.add(season);
+      const c = normalizeCase(entry.case, true);
+      if (c.id !== season) throw new Error('历史销售季与场景编号不一致。');
+      record(entry.result, '历史结果');
+      const result = evaluate(entry.result.plan, c, entry.result.fulfillment);
+      const assisted = integer(entry.assisted, 0, 2, '教师辅助次数');
+      // 从方案与真实订单重算，避免外部修改成本或比率破坏总计。
+      summary.totalDemand += result.demandTotal;
+      summary.delivered += result.delivered;
+      summary.shortage += result.shortage;
+      summary.unused += result.unused;
+      summary.mismatch += result.mismatch;
+      summary.assisted += assisted;
+      for (const key of COST_KEYS) summary.costs[key] += result.costs[key];
+    }
+    summary.totalCost = summary.costs.total;
+    summary.onTimeRate = summary.totalDemand === 0 ? 1 : summary.delivered / summary.totalDemand;
+    return summary;
+  }
+  return Object.freeze({ constants: constants, createCases: createCases, publicCase: publicCase, normalizePlan: normalizePlan,
+    capacity: capacity, normalizeFulfillment: normalizeFulfillment, suggestPlan: suggestPlan,
+    suggestFulfillment: suggestFulfillment, evaluate: evaluate, summarize: summarize });
+}));
+
+'use strict';
+// A local, file:// compatible classroom controller. No HTTP server is required.
+(() => {
+  const E=window.BoundaryEngine, KEY='scm-course-pushpull-state-v1', HOST='offline-teacher';
+  const clone=x=>JSON.parse(JSON.stringify(x));
+  const fail=(status,message)=>{const error=new Error(message);error.status=status;throw error;};
+  const fresh=()=>({version:1,rooms:{}});
+  let state,loadError;
+  try{
+    let raw;try{raw=sessionStorage.getItem(KEY);}catch{}if(!raw)try{raw=localStorage.getItem(KEY);}catch{}
+    state=raw?JSON.parse(raw):fresh();
+    if(state.version!==1||!state.rooms||typeof state.rooms!=='object'||Array.isArray(state.rooms))throw new Error('离线存档结构无效。');
+    for(const [code,r] of Object.entries(state.rooms)){
+      if(code!==r.code||!/^\d{6}$/.test(code)||typeof r.runId!=='string'||r.runId.length<16||!Number.isInteger(r.season)||r.season<1||r.season>4||!Number.isInteger(r.revision)||r.revision<1||!Array.isArray(r.cases)||r.cases.length!==4||!Array.isArray(r.teams)||r.teams.length!==1||!['lobby','plan','fulfill','review','finished'].includes(r.phase))throw new Error('离线课堂存档结构无效。');
+      if(JSON.stringify(r.cases)!==JSON.stringify(E.createCases(r.seed)))throw new Error('离线需求存档无效。');
+      const t=r.teams[0],completed=['review','finished'].includes(r.phase)?r.season:r.season-1;
+      if(t.id!==1||!Array.isArray(t.history)||t.history.length!==completed||!Array.isArray(t.members)||t.members.length>8||!Array.isArray(r.runs))throw new Error('离线小组存档结构无效。');
+      if(t.plan)E.normalizePlan(t.plan);
+      if(t.fulfillment)E.normalizeFulfillment(t.plan,r.cases[r.season-1],t.fulfillment);
+      if(['fulfill','review','finished'].includes(r.phase)&&!t.plan||['review','finished'].includes(r.phase)&&!t.fulfillment||['lobby','plan'].includes(r.phase)&&t.fulfillment||r.phase==='finished'&&r.season!==4)throw new Error('离线阶段与方案不一致。');
+      if(t.members.filter(m=>m.role==='captain').length>1||t.members.filter(m=>m.role==='observer').length>7||t.members.some(m=>!['captain','observer'].includes(m.role)||typeof m.token!=='string'||m.token.length<16)||new Set(t.members.map(m=>m.token)).size!==t.members.length)throw new Error('离线身份存档无效。');
+      function historyCheck(items,count){if(!Array.isArray(items)||items.length!==count)throw new Error('离线历史记录长度无效。');for(let i=0;i<items.length;i++){const h=items[i];if(h.season!==i+1||JSON.stringify(h.case)!==JSON.stringify(r.cases[i])||JSON.stringify(h.result)!==JSON.stringify(E.evaluate(h.result.plan,h.case,h.result.fulfillment)))throw new Error('离线历史记录无效。');}E.summarize(items);}
+      historyCheck(t.history,completed);
+      for(const run of r.runs){if(typeof run.id!=='string'||run.id===r.runId||!Array.isArray(run.teams)||run.teams.length!==1)throw new Error('离线重玩记录无效。');historyCheck(run.teams[0].history,4);}
+    }
+  }catch(error){loadError=error.message;state=fresh();}
+  function persist(next){
+    const raw=JSON.stringify(next);
+    try{localStorage.setItem(KEY,raw);try{sessionStorage.removeItem(KEY);}catch{}}
+    catch{try{sessionStorage.setItem(KEY,raw);}catch{fail(500,'浏览器无法保存离线进度，请开启本地存储后再提交。');}}
+    state=next;
+  }
+  function transaction(fn){const next=clone(state),answer=fn(next);persist(next);return answer(next);}
+  function id(){return Array.from(crypto.getRandomValues(new Uint32Array(4)),n=>n.toString(16).padStart(8,'0')).join('');}
+  function input(value,max,label){if(typeof value!=='string'||!value.trim()||[...value.trim()].length>max||/\p{Cc}/u.test(value))fail(400,`${label}须为1—${max}个字符且不含控制字符。`);return value.trim();}
+  function room(data,code){if(typeof code!=='string'||!/^\d{6}$/.test(code))fail(400,'请填写六位房间码。');const found=data.rooms[code];if(!found)fail(404,'没有这个离线课堂。');return found;}
+  function teacher(auth){if(auth!==HOST)fail(401,'请切换到教师主持。');}
+  function locate(data,auth){for(const r of Object.values(data.rooms))for(const t of r.teams){const member=t.members.find(m=>m.token===auth);if(member)return {r,t,member};}fail(401,'请重新加入本地课堂。');}
+  function guard(r,body){if(body.runId!==r.runId||body.season!==r.season)fail(409,'销售季或重玩轮次已变化，请刷新后再提交。');}
+  const publicRoom=r=>({code:r.code,title:r.title,phase:r.phase,runId:r.runId,season:r.season,totalSeasons:4,serviceTarget:.9,replay:r.runs.length>0});
+  const members=(t,privileged)=>t.members.map(m=>({...privileged?{token:m.token}:{},nickname:m.nickname,role:m.role,online:true}));
+  function teamView(t,privileged){return {id:t.id,name:t.name,plan:clone(t.plan),fulfillment:clone(t.fulfillment),currentAssisted:t.currentAssisted,members:members(t,privileged),history:clone(t.history),summary:E.summarize(t.history)};}
+  function teacherView(r){return {kind:'teacher',revision:r.revision,room:publicRoom(r),case:E.publicCase(r.cases[r.season-1],true),constants:clone(E.constants),teams:r.teams.map(t=>teamView(t,true)),runs:r.runs.map(run=>({id:run.id,teams:run.teams.map(t=>({id:t.id,name:t.name,summary:E.summarize(t.history)}))}))};}
+  function studentView({r,t,member}){return {kind:'student',revision:r.revision,room:publicRoom(r),case:E.publicCase(r.cases[r.season-1],['fulfill','review','finished'].includes(r.phase)),constants:clone(E.constants),you:{nickname:member.nickname,role:member.role},team:teamView(t,false),comparisons:r.phase==='finished'?r.runs.map(run=>({id:run.id,summary:E.summarize(run.teams.find(old=>old.id===t.id).history)})):[]};}
+  const quote=x=>'"'+String(x).replace(/"/g,'""')+'"';
+  function exportCSV(r){
+    const rows=[['小组','销售季','缓冲','备货量','成品A备货','配置产能','配送','需求A','需求B','按时交付A','按时交付B','按时满足率','剩余库存','款式错配','准备成本','配置成本','能力预留成本','配送成本','处置成本','流失成本','总成本','教师代填次数']];
+    for(const t of r.teams)for(const h of t.history){const v=h.result,c=v.costs;rows.push([t.name,h.season,v.plan.buffer,v.plan.quantity,v.plan.stockA,v.plan.capacity,v.fulfillment.shipping,v.demand.a,v.demand.b,v.fulfillment.a,v.fulfillment.b,v.onTimeRate,v.unused,v.mismatch,c.preparation,c.configuration,c.reservation,c.shipping,c.disposal,c.shortage,c.total,h.assisted]);}
+    return '\uFEFF'+rows.map(row=>row.map(quote).join(',')).join('\r\n');
+  }
+  async function request(path,body,auth){
+    if(loadError)fail(500,'无法读取原离线存档，已保留原数据：'+loadError);
+    const url=new URL(path,'http://offline.local'),route=url.pathname;
+    if(route==='/api/health')return {ok:true,port:0,studentUrls:[],version:1};
+    if(route==='/api/rooms'&&body===undefined){teacher(auth);return {rooms:Object.values(state.rooms).map(r=>({code:r.code,title:r.title,phase:r.phase,teams:r.teams.length,season:r.season}))};}
+    if(route==='/api/rooms'){
+      teacher(auth);const title=input(body.title,40,'课堂名称');if(body.teams!==1)fail(400,'离线版每次由同一电脑经营一个小组。');
+      return transaction(data=>{let code;do{code=String(100000+crypto.getRandomValues(new Uint32Array(1))[0]%900000);}while(data.rooms[code]);
+        const seed=crypto.getRandomValues(new Uint32Array(1))[0];data.rooms[code]={code,title,phase:'lobby',runId:id(),season:1,revision:1,seed,cases:E.createCases(seed),runs:[],teams:[{id:1,name:'第1组',plan:null,fulfillment:null,history:[],assisted:0,currentAssisted:0,assistedPhases:[],members:[]}]};return saved=>teacherView(saved.rooms[code]);});
+    }
+    if(route==='/api/lookup'){const r=room(state,body.code);return {code:r.code,title:r.title,phase:r.phase,teams:r.teams.map(t=>({id:t.id,name:t.name,captain:t.members.find(m=>m.role==='captain')?.nickname||null,observers:t.members.filter(m=>m.role==='observer').length}))};}
+    if(route==='/api/join'){
+      const nickname=input(body.nickname,24,'昵称');if(!['captain','observer'].includes(body.role))fail(400,'请选择操作员或观察员。');
+      return transaction(data=>{const r=room(data,body.code),t=r.teams.find(t=>t.id===body.teamId);if(!t)fail(400,'没有这个小组。');if(body.role==='captain'&&t.members.some(m=>m.role==='captain'))fail(409,'已有小组操作员。请由教师释放岗位或恢复原操作身份。');if(body.role==='observer'&&t.members.filter(m=>m.role==='observer').length>=7)fail(409,'观察员人数已满。');const token=id();t.members.push({token,nickname,role:body.role});r.revision++;return saved=>({token,view:studentView(locate(saved,token))});});
+    }
+    if(route==='/api/state')return auth===HOST?teacherView(room(state,url.searchParams.get('code'))):studentView(locate(state,auth));
+    if(['/api/plan','/api/fulfill','/api/withdraw'].includes(route))return transaction(data=>{
+      const seat=locate(data,auth),{r,t,member}=seat;guard(r,body);if(member.role!=='captain')fail(403,'观察员请参与讨论，由小组操作员提交。');
+      if(route==='/api/plan'){if(r.phase!=='plan')fail(409,'当前不是备货阶段。');const value=E.normalizePlan(body.plan);if(t.plan&&JSON.stringify(t.plan)!==JSON.stringify(value))fail(409,'备货方案已锁定，请先撤回。');if(t.plan)return saved=>studentView(locate(saved,auth));t.plan=value;}
+      if(route==='/api/fulfill'){if(r.phase!=='fulfill')fail(409,'订单尚未开放或已结算。');const value=E.normalizeFulfillment(t.plan,r.cases[r.season-1],body.fulfillment);if(t.fulfillment&&JSON.stringify(t.fulfillment)!==JSON.stringify(value))fail(409,'履约方案已锁定，请先撤回。');if(t.fulfillment)return saved=>studentView(locate(saved,auth));t.fulfillment=value;}
+      if(route==='/api/withdraw'){if(r.phase==='plan')t.plan=null;else if(r.phase==='fulfill')t.fulfillment=null;else fail(409,'已经结算，不能撤回。');}
+      r.revision++;return saved=>studentView(locate(saved,auth));
+    });
+    if(route==='/api/action'){
+      teacher(auth);return transaction(data=>{
+        const r=room(data,body.code);guard(r,body);const c=r.cases[r.season-1];
+        if(body.action==='start'){if(r.phase!=='lobby')fail(409,'课堂已开始。');r.phase='plan';}
+        else if(body.action==='reveal'){if(r.phase!=='plan'||r.teams.some(t=>!t.plan))fail(409,'请先收齐所有小组的备货方案。');r.phase='fulfill';}
+        else if(body.action==='settle'){
+          if(r.phase!=='fulfill'||r.teams.some(t=>!t.fulfillment))fail(409,'请先收齐所有小组的履约方案。');
+          for(const t of r.teams){const result=E.evaluate(t.plan,c,t.fulfillment);t.history.push({season:r.season,case:clone(c),result,assisted:t.currentAssisted});t.assisted+=t.currentAssisted;}r.phase=r.season===4?'finished':'review';
+        }else if(body.action==='next'){
+          if(r.phase!=='review')fail(409,'请先结算本季。');r.phase='plan';r.season++;for(const t of r.teams){t.plan=null;t.fulfillment=null;t.currentAssisted=0;t.assistedPhases=[];}
+        }else if(body.action==='fill'){
+          if(!['plan','fulfill'].includes(r.phase))fail(409,'本阶段无需补齐。');const selected=body.teamId===undefined?r.teams:r.teams.filter(t=>t.id===body.teamId);if(!selected.length)fail(400,'没有这个小组。');
+          for(const t of selected){const field=r.phase==='plan'?'plan':'fulfillment';if(t[field])continue;t[field]=r.phase==='plan'?E.suggestPlan(c):E.suggestFulfillment(t.plan,c);if(!t.assistedPhases.includes(r.phase)){t.assistedPhases.push(r.phase);t.currentAssisted=t.assistedPhases.length;}}
+        }else if(body.action==='release'){
+          const t=r.teams.find(t=>t.id===body.teamId);if(!t)fail(400,'没有这个小组。');const index=t.members.findIndex(m=>m.token===body.tokenOfMember);if(index<0)fail(404,'此成员已不在岗位。');t.members.splice(index,1);
+        }else if(body.action==='restart'){
+          if(r.phase!=='finished')fail(409,'先完成四个销售季再开始练习回放。');r.runs.push({id:r.runId,teams:clone(r.teams)});r.runId=id();r.season=1;r.phase='plan';for(const t of r.teams){t.plan=null;t.fulfillment=null;t.history=[];t.assisted=0;t.currentAssisted=0;t.assistedPhases=[];}
+        }else fail(400,'未知教师操作。');
+        r.revision++;return saved=>teacherView(saved.rooms[r.code]);
+      });
+    }
+    if(route==='/api/export'){teacher(auth);return exportCSV(room(state,url.searchParams.get('code')));}
+    if(route==='/api/backup'){teacher(auth);return clone(room(state,url.searchParams.get('code')));}
+    fail(404,'未找到本地课堂功能。');
+  }
+  window.BOUNDARY_OFFLINE={request:async(...args)=>{try{return await request(...args);}catch(error){if(!error.status)error.status=400;throw error;}}};
+})();
+
+'use strict';
+(() => {
+  const $ = id => document.getElementById(id);
+  const offline = !!window.BOUNDARY_OFFLINE;
+  const PREFIX = offline ? 'scm-course-boundary-v1-' : 'boundary-lan-v1-';
+  const KEYS = {teacher:PREFIX+'teacher',sessions:PREFIX+'sessions',active:PREFIX+'active',drafts:PREFIX+'drafts',mode:PREFIX+'mode'};
+  const esc = value => String(value ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const fmt = (value,digits=0) => value == null ? '—' : Number(value).toLocaleString('zh-CN',{maximumFractionDigits:digits});
+  const pct = value => value == null ? '—' : fmt(value*100,1)+'%';
+  const PHASE = {lobby:'等待加入',plan:'预测备货',fulfill:'订单履约',review:'本季复盘',finished:'四季已完成'};
+  const BUFFERS = {raw:'原材料',generic:'通用半成品',finished:'成品',none:'不备货'};
+  const COST_LABELS = {preparation:'备货准备',configuration:'交付加工配置',reservation:'产能预留',shipping:'配送',disposal:'余料处置',shortage:'未满足订单损失',total:'合计'};
+  const DEFAULTS = {buffers:[{id:'raw',name:'原材料',preparedUnitCost:10,configurationUnitCost:8,baseDays:4},{id:'generic',name:'通用半成品',preparedUnitCost:14,configurationUnitCost:4,baseDays:0},{id:'finished',name:'成品',preparedUnitCost:18,configurationUnitCost:0,baseDays:0},{id:'none',name:'不备货',preparedUnitCost:0,configurationUnitCost:0,baseDays:34}],capacities:[{units:40,fixedCost:0},{units:80,fixedCost:100},{units:120,fixedCost:240}],shipping:[{id:'standard',name:'常规配送',days:2,unitCost:2},{id:'express',name:'加急配送',days:1,unitCost:5}],disposalUnitCost:2,shortageUnitCost:40,maxQuantity:200,serviceTarget:.9,configurationDays:2,procurementDays:30,genericProcessingDays:4};
+  function stored(key,fallback){try{const s=sessionStorage.getItem(key);if(s!==null)return JSON.parse(s);}catch{}try{return JSON.parse(localStorage.getItem(key))??fallback;}catch{return fallback;}}
+  function write(key,value){const data=JSON.stringify(value);try{localStorage.setItem(key,data);try{sessionStorage.removeItem(key);}catch{}return true;}catch{try{sessionStorage.setItem(key,data);return true;}catch{return false;}}}
+  let sessions=stored(KEYS.sessions,{}),drafts=stored(KEYS.drafts,{}),hostToken=offline?'offline-teacher':stored(KEYS.teacher,'');
+  let mode=offline?stored(KEYS.mode,'teacher'):'student',code='',token='',view=null,lookup=null,rooms=[],health=null;
+  let busy=false,polling=false,connected=false,epoch=0,lookupSerial=0,fingerprint='',chosenUrl='',entryError='',teacherError='',toastTimer;
+  let renderedDraftKey='',renderedForm='',savedFields={};
+  const expanded=new Set(),params=new URLSearchParams(location.search),hash=new URLSearchParams(location.hash.slice(1));
+  if(!offline&&hash.get('teacher')){hostToken=hash.get('teacher');mode='teacher';if(write(KEYS.teacher,hostToken))history.replaceState(null,'',location.pathname+location.search);}
+  else if(!offline&&hostToken&&['localhost','127.0.0.1','::1'].includes(location.hostname))mode='teacher';
+  code=String(params.get('room')||stored(KEYS.active,'')).replace(/\D/g,'').slice(0,6);
+  if(mode==='student')token=sessions[code]||'';else code='';
+  if(offline){$('identityButton').classList.remove('hidden');$('offlineNotice').textContent=' 本机练习，进度仅在此浏览器保存；不同设备之间不会同步。';document.querySelector('.brand').addEventListener('click',event=>{event.preventDefault();if(!busy){resetContext('teacher');refresh();}});}
+  function notify(message){clearTimeout(toastTimer);$('toast').textContent=message;$('toast').classList.remove('hidden');toastTimer=setTimeout(()=>$('toast').classList.add('hidden'),5000);}
+  function connection(ok){const changed=connected!==ok;connected=ok;$('connection').textContent=offline?(ok?'离线已保存':'离线保存异常'):ok?'连接正常':'正在重连';$('connection').className='connection '+(ok?'good':'bad');$('networkBanner').classList.toggle('hidden',ok);$('networkBanner').textContent=offline?'浏览器保存出现问题，请先下载进度备份。':'暂时无法连接教师电脑，正在自动重连。草稿已保留，请保持页面打开。';return changed;}
+  async function api(path,body,auth=token){
+    if(offline){try{const result=await window.BOUNDARY_OFFLINE.request(path,body,auth);connection(true);return result;}catch(error){if(!error.status)connection(false);throw error;}}
+    const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),5000);
+    try{const headers={};if(body!==undefined)headers['Content-Type']='application/json';if(auth)headers.Authorization='Bearer '+auth;const response=await fetch(path,{method:body===undefined?'GET':'POST',headers,body:body===undefined?undefined:JSON.stringify(body),signal:controller.signal,cache:'no-store'});const result=await response.json();if(!response.ok){const error=new Error(result.error||'请求未完成');error.status=response.status;throw error;}connection(true);return result;}catch(error){if(!error.status)connection(false);throw error;}finally{clearTimeout(timer);}
+  }
+  const disabled = condition => condition||busy||!connected?'disabled':'';
+  function constants(){return view?.constants||DEFAULTS;}
+  function phaseName(phase){return PHASE[phase]||phase;}
+  function hero(title,text,badge=''){return `<section class="hero"><div><div class="eyebrow">SUPPLY CHAIN LEARNING LAB · ${offline?'OFFLINE':'LAN'}</div><h1>${esc(title)}</h1><p>${esc(text)}</p></div>${badge?`<span class="pill">${esc(badge)}</span>`:''}</section>`;}
+  function draftKey(next=view){return next?.kind==='student'&&next.you.role==='captain'&&['plan','fulfill'].includes(next.room.phase)?`${next.room.code}:${next.room.runId}:${next.room.season}:${next.team.id}:${next.room.phase}`:'';}
+  function formData(kind){if(kind==='plan'&&$('planForm'))return {buffer:$('buffer').value,quantity:$('quantity').value,stockA:$('stockA').value,capacity:$('capacity').value,reason:$('planReason').value};if(kind==='fulfill'&&$('fulfillmentForm'))return {a:$('deliveryA').value,b:$('deliveryB').value,shipping:$('shipping').value,reason:$('fulfillReason').value};return null;}
+  function capture(){ $('app').querySelectorAll('[data-preserve]').forEach(el=>{savedFields[el.id]=el.value;});if(renderedDraftKey){const data=formData(renderedForm);if(data){drafts[renderedDraftKey]=data;const keys=Object.keys(drafts);while(keys.length>100)delete drafts[keys.shift()];write(KEYS.drafts,drafts);}} }
+  function accept(next){if(!next||next.kind!==mode)return;if(view&&next.room.code===view.room.code&&next.revision<view.revision)return;const nextFingerprint=JSON.stringify(next);capture();view=next;code=next.room.code;const change=nextFingerprint!==fingerprint;fingerprint=nextFingerprint;if(change||$('app').dataset.connected!==String(connected))render(true);}
+  function resetContext(nextMode,newCode='',newToken=''){capture();epoch++;mode=nextMode;code=newCode;token=newToken;view=null;fingerprint='';lookup=null;renderedDraftKey='';renderedForm='';entryError='';teacherError='';write(KEYS.mode,mode);render(true);}
+  function identityUi(){if(offline)$('identityButton').textContent=mode==='teacher'?'切到组长决策':'切回教师推进';}
+  function render(skipCapture=false){if(!skipCapture)capture();const focused=document.activeElement?.id,selection=document.activeElement?.selectionStart,scroll=window.scrollY;renderedDraftKey='';renderedForm='';$('app').innerHTML=view?(mode==='teacher'?teacherView():studentView()):(mode==='teacher'?teacherEntry():studentEntry());$('app').dataset.connected=String(connected);$('app').querySelectorAll('[data-preserve]').forEach(el=>{if(Object.hasOwn(savedFields,el.id)&&(!el.options||Array.from(el.options).some(o=>o.value===savedFields[el.id]&&!o.disabled)))el.value=savedFields[el.id];});$('app').querySelectorAll('details[data-group]').forEach(el=>el.addEventListener('toggle',()=>{const id=Number(el.dataset.group);if(el.open)expanded.add(id);else expanded.delete(id);}));if($('planForm')||$('fulfillmentForm')){renderedDraftKey=draftKey();renderedForm=$('planForm')?'plan':'fulfill';updatePreview();}identityUi();if(focused&&$(focused)){const el=$(focused);el.focus({preventScroll:true});if(el.setSelectionRange&&typeof selection==='number'&&el.type!=='number')try{el.setSelectionRange(selection,selection);}catch{}}window.scrollTo(0,scroll);}
+  async function refresh(){if(polling||busy)return;polling=true;const context=epoch,currentMode=mode,currentCode=code,currentToken=token,currentHost=hostToken;const same=()=>context===epoch&&currentMode===mode&&currentCode===code&&currentToken===token&&currentHost===hostToken;
+    try{if(mode==='teacher'&&hostToken){if(code){const result=await api('/api/state?code='+encodeURIComponent(code),undefined,hostToken);if(same())accept(result);}else{const result=await api('/api/rooms',undefined,hostToken);if(same()){const change=JSON.stringify(rooms)!==JSON.stringify(result.rooms);rooms=result.rooms;if(change||!$('createForm')||$('app').dataset.connected!==String(connected))render();}}}else if(mode==='student'&&token){const result=await api('/api/state');if(same())accept(result);}else if(!connected){const result=await api('/api/health',undefined,'');if(same()){health=result;render();}}}
+    catch(error){if(!same())return;if(error.status===401){if(mode==='student'){delete sessions[code];write(KEYS.sessions,sessions);const oldCode=code;resetContext('student',oldCode);entryError='身份已失效或被教师释放，请重新加入小组。';await lookupRoom(oldCode,false);render();}else{hostToken='';write(KEYS.teacher,'');resetContext('teacher');teacherError='教师凭证无效，请使用启动窗口中的教师入口。';render();}}else if(error.status===404){resetContext(mode);entryError=error.message;render();}else if($('app').dataset.connected!==String(connected))render();}finally{polling=false;}}
+  async function mutate(path,body,auth=token){if(busy||!connected)return false;const context=epoch;capture();busy=true;render();try{const result=await api(path,body,auth);if(context===epoch)accept(result);return context===epoch;}catch(error){if(context===epoch)notify(error.status?error.message:'提交结果尚未确认，恢复连接后会核对服务器记录。');return false;}finally{busy=false;if(context===epoch){render();refresh();}}}
+  async function lookupRoom(roomCode,show=true){const context=epoch,serial=++lookupSerial;try{const result=await api('/api/lookup',{code:roomCode},'');if(context!==epoch||serial!==lookupSerial)return false;lookup=result;code=result.code;savedFields.roomCode=code;entryError='';if(show)render();return true;}catch(error){if(context!==epoch||serial!==lookupSerial)return false;lookup=null;entryError=error.status?error.message:'无法连接教师电脑，请检查Wi‑Fi和学生地址。';if(show)render();return false;}}
+  function entryAside(){return `<aside class="panel aside"><h2>一套方案，四次检验。</h2><ol class="steps"><li><b>预测备货</b><p class="helper">先选库存形态与备货量；真实订单尚未揭示。</p></li><li><b>按时履约</b><p class="helper">订单出现后决定A/B交付与配送；交期和配置产能共同限制可交付数量。</p></li><li><b>服务与成本</b><p class="helper">先看90%服务门槛，再比较金额及成本构成。</p></li><li><b>全组协商</b><p class="helper">一位组长提交，同组最多7位观察员观看并讨论。</p></li></ol><div class="notice">${offline?'同一电脑协商；顶部可在教师和组长身份之间切换。无需联网，进度保存于本浏览器。':'学生不需安装软件或注册账号。保持教师电脑运行，所有设备使用能互通的同一Wi‑Fi。'}</div></aside>`;}
+  function studentEntry(){const team=lookup?.teams.find(t=>String(t.id)===(savedFields.joinTeam||'1'))||lookup?.teams[0];return hero(offline?'一起做供应链决策。':'加入你的供应链小组。',offline?'同一电脑协商，由组长提交。切回教师统一揭示订单和结算。':'全组协商一套方案，一位组长操作，其余成员可以实时观察。',offline?'离线组长入口':'学生入口')+`<div class="entry"><section class="panel"><div class="tabs"><button type="button" class="active" data-action="student-entry">小组加入</button><button type="button" data-action="teacher-entry">教师入口</button></div><form id="lookupForm"><div class="field"><label for="roomCode">六位房间码</label><input id="roomCode" class="code" data-preserve inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required value="${esc(code)}" autocomplete="off"></div><div class="formfoot"><button type="submit" class="primary" ${disabled(false)}>查看课堂</button></div></form>${lookup?`<form id="joinForm" style="margin-top:22px;border-top:1px solid var(--line);padding-top:18px"><h2>${esc(lookup.title)}</h2><p class="helper">${esc(phaseName(lookup.phase))} · 房间 ${esc(lookup.code)}</p><div class="formgrid" style="margin-top:15px"><div class="field"><label for="nickname">姓名或成员简称</label><input id="nickname" data-preserve maxlength="24" required autocomplete="nickname" placeholder="例如 李同学"></div><div class="field"><label for="joinTeam">小组</label><select id="joinTeam" data-preserve>${lookup.teams.map(t=>`<option value="${t.id}" ${t.id===team.id?'selected':''}>${esc(t.name)} · ${t.captain?'组长已加入':'组长空位'}</option>`).join('')}</select></div><div class="field span2"><label for="memberRole">身份</label><select id="memberRole" data-preserve><option value="captain" ${team.captain?'disabled':''}>组长 · 操作并提交方案</option><option value="observer" ${team.observers>=7?'disabled':''}>观察员 · 同组实时只读</option></select><p id="joinHint" class="helper">${team.captain?'组长：'+esc(team.captain):'每组一位组长'} · ${team.observers}/7位观察员</p></div></div><div class="formfoot"><button type="submit" class="primary" ${disabled(false)}>加入小组</button></div><p class="helper">断线保留身份。换设备或需替换组长时请联系教师释放原身份。</p></form>`:''}<p class="error">${esc(entryError)}</p></section>${entryAside()}</div>`;}
+  function teacherEntry(){return hero('库存放在哪一步？','创建课堂，观察各组备货方案。真实需求统一揭示，随后检验配置产能与配送选择。',offline?'离线教师':'教师主持')+`<div class="entry"><section class="panel"><div class="tabs"><button type="button" data-action="student-entry">小组加入</button><button type="button" class="active" data-action="teacher-entry">教师主持</button></div>${!hostToken?`<form id="teacherLogin"><div class="field"><label for="teacherKey">教师访问凭证</label><input id="teacherKey" type="password" required autocomplete="off" placeholder="使用启动窗口中的教师私密入口"></div><div class="formfoot"><button type="submit" class="primary">进入教师课堂</button></div></form>`:`<form id="createForm"><div class="formgrid"><div class="field span2"><label for="roomTitle">课堂名称</label><input id="roomTitle" data-preserve maxlength="40" required value="第6周 · 推拉边界挑战"></div><div class="field"><label for="teamCount">小组数</label><select id="teamCount" data-preserve>${Array.from({length:offline?1:16},(_,i)=>`<option value="${i+1}" ${i===(offline?0:5)?'selected':''}>${i+1}组</option>`).join('')}</select></div><div class="field"><label>销售季</label><div class="mutedbox" style="margin:0;padding:10px 12px">4季 · 每季独立重置</div></div></div><p class="helper">约35分钟。全班同一需求情境；各组独立协商备货和履约，不提前看到真实订单。</p><div class="formfoot"><button type="submit" class="primary" ${disabled(false)}>创建课堂</button></div></form>${rooms.length?`<div class="roomlist"><h3>恢复已有课堂</h3>${rooms.map(r=>`<div class="roomitem"><div><b>${esc(r.title)}</b><p>${esc(r.code)} · ${r.teams}组 · 第${r.season}季 · ${esc(phaseName(r.phase))}</p></div><button type="button" class="small" data-action="open-room" data-code="${esc(r.code)}">打开</button></div>`).join('')}</div>`:''}`}<p class="error">${esc(teacherError)}</p></section>${entryAside()}</div>`;}
+  function timeline(){const phase=view.room.phase,active={lobby:0,plan:0,fulfill:1,review:3,finished:3}[phase];return `<div class="timeline">${[['预测备货','库存形态与预留产能'],['订单揭示','教师统一公布'],['按期履约','品类分配与配送'],['结算复盘','服务门槛与金额']].map((s,i)=>`<div class="${i===active||phase==='fulfill'&&i===2?'active':''}"><b>${i+1} · ${s[0]}</b>${s[1]}</div>`).join('')}</div>`;}
+  function caseMarkup(teacher=false){const c=view.case,revealed=['fulfill','review','finished'].includes(view.room.phase),actual=revealed&&c.actual;return `<section class="panel casepanel"><div class="sectionhead"><div><div class="eyebrow">第 ${view.room.season} / 4 销售季 · ${esc(phaseName(view.room.phase))}</div><h2>${esc(c.title)}</h2></div><span class="pill">${c.deadline}天交付期限</span></div><div class="casegrid"><div><p>${esc(c.description)}</p><div class="flow"><div>采购原料<b>订单前准备</b></div><div>加工通用件<b>提前或接单后</b></div><div>配置A/B<b>每批2天</b></div><div>配送顾客<b>2天 / 1天</b></div></div><p class="helper">选择哪一步形成库存，就将推拉边界放在哪一步。原料接单后还需4天加工；通用件直接进入配置。</p></div><div><div class="stats"><div class="stat"><span class="label">预测 A / B</span><b>${fmt(c.forecast.a)} / ${fmt(c.forecast.b)}</b><small>件</small></div><div class="stat"><span class="label">预测总量</span><b>${fmt(c.forecast.total)}</b><small>件</small></div><div class="stat"><span class="label">预测范围</span><b>${fmt(c.forecast.low)}–${fmt(c.forecast.high)}</b><small>总需求 · 件</small></div></div>${actual?`<div class="locked" style="margin:15px 0 0"><strong>真实订单 A ${fmt(actual.a)} / B ${fmt(actual.b)}</strong><p class="helper">共 ${fmt(actual.a+actual.b)} 件。订单已揭示，备货方案不能修改。</p></div>`:`<div class="hidden-demand"><strong>真实订单尚未揭示</strong><p class="helper">备货基于预测。教师等待所有小组提交后统一揭示。</p></div>`}</div></div></section>`;}
+  function shareUrl(){const base=chosenUrl||health?.studentUrls?.[0]||location.origin+'/';const u=new URL(base);u.searchParams.set('room',code);return u.href;}
+  function membersMarkup(members,teacher=false,teamId=0){return `<div class="members">${members.length?members.map(m=>`<div class="member"><i class="dot ${m.online?'online':''}"></i><span>${esc(m.nickname)} · ${m.role==='captain'?'组长':'观察员'}</span>${teacher?`<button type="button" class="quiet small danger" data-action="release" data-team="${teamId}" data-member="${esc(m.token)}" ${disabled(false)}>释放</button>`:''}</div>`).join(''):'<span class="helper">等待组长与观察员加入</span>'}</div>`;}
+  function teacherView(){const r=view.room,phase=r.phase,plans=view.teams.filter(t=>t.plan).length,fulfilled=view.teams.filter(t=>t.fulfillment).length,all=view.teams.length;const urls=health?.studentUrls||[];return hero(r.title,'按全班统一节奏推进。先作为组长提交备货，再切回主持揭示订单和结算。',r.replay?'同需求练习重玩':'4季推拉边界挑战')+timeline()+`<section class="panel sharing"><div><div class="eyebrow">${offline?'离线协商课堂':'课堂房间码'}</div><div class="roomcode">${esc(r.code)}</div><p class="helper">${all}组 · ${esc(phaseName(phase))} · 服务门槛90%</p></div><div>${offline?`<h3>同一电脑，全组讨论。</h3><p class="helper">先切到组长加入并做决策，再切回教师揭示订单和结算。两种身份都保留，进度自动保存。</p><button type="button" class="primary" data-action="offline-captain" style="margin-top:10px">切到组长决策</button>`:`<label for="networkAddress"><b>学生加入地址</b></label>${urls.length>1?`<select id="networkAddress" style="margin-top:7px">${urls.map(u=>`<option value="${esc(u)}" ${u===(chosenUrl||urls[0])?'selected':''}>${esc(u)}</option>`).join('')}</select>`:''}<div class="shareline"><input id="studentUrl" readonly value="${esc(shareUrl())}" aria-label="学生加入链接"><button type="button" data-action="copy-link">复制学生链接</button></div><p class="helper">每组一位组长，最多7位观察员。仅分享此学生链接，教师私密入口不要投屏或发送。${urls.length?'':'未检测到局域网地址，请连接Wi‑Fi并重启。'}</p>`}</div></section>`+caseMarkup(true)+`<div class="actions">${phase==='lobby'?`<button type="button" class="primary" data-action="start" ${disabled(false)}>开始第1季</button>`:phase==='plan'?`<button type="button" class="primary" data-action="reveal" ${disabled(plans!==all)}>揭示真实订单 · ${plans}/${all}组已备货</button>`:phase==='fulfill'?`<button type="button" class="primary" data-action="settle" ${disabled(fulfilled!==all)}>结算本季 · ${fulfilled}/${all}组已履约</button>`:phase==='review'?`<button type="button" class="primary" data-action="next" ${disabled(false)}>开始第${r.season+1}季</button>`:`<button type="button" class="primary" data-action="restart" ${disabled(false)}>同需求练习重玩</button>`}${['plan','fulfill'].includes(phase)?`<button type="button" data-action="fill-all" ${disabled((phase==='plan'?plans:fulfilled)===all)}>规则补齐未提交小组</button>`:''}<button type="button" data-action="csv" ${disabled(false)}>导出CSV</button><button type="button" data-action="backup" ${disabled(false)}>下载进度备份</button><button type="button" class="quiet" data-action="room-list">返回课堂列表</button></div>${r.replay?'<div class="notice">本轮为同需求练习：学生已有记忆和学习经验，结果差异不能作因果解释。</div>':''}<div class="teamgrid">${view.teams.map(t=>teacherTeam(t)).join('')}</div>${['review','finished'].includes(phase)?teacherComparison():''}`;}
+  function planSummary(p){return p?`<div class="mutedbox"><b>${esc(BUFFERS[p.buffer])} · ${fmt(p.quantity)}件</b>${p.buffer==='finished'?`<p>A ${fmt(p.stockA)} / B ${fmt(p.quantity-p.stockA)} 件，配比已锁定。</p>`:['raw','generic'].includes(p.buffer)?`<p>预留配置产能 ${p.capacity} 件／批。</p>`:'<p>当前交期内无法从零完成采购与生产。</p>'}${p.reason?`<p class="helper">理由：${esc(p.reason)}</p>`:''}</div>`:'<p class="helper">尚未提交备货方案。</p>';}
+  function fulfillmentSummary(f){return f?`<div class="mutedbox"><b>交付 A ${fmt(f.a)} / B ${fmt(f.b)}</b><p>${f.shipping==='express'?'加急配送 · 1天':'常规配送 · 2天'}${f.reason?' · '+esc(f.reason):''}</p></div>`:'<p class="helper">尚未提交履约分配。</p>';}
+  function teacherTeam(t){const p=view.room.phase,ready=p==='plan'?!!t.plan:p==='fulfill'?!!t.fulfillment:false,last=t.history[t.history.length-1];return `<section class="panel team"><div class="teamhead"><div><h2>${esc(t.name)}</h2><span class="helper">${t.members.length}位成员 · 当前规则辅助 ${t.currentAssisted}次</span></div><span class="pill ${ready?'teal':'gray'}">${p==='lobby'?'待开始':p==='plan'?ready?'备货已提交':'等待备货':p==='fulfill'?ready?'履约已提交':'等待履约':'已结算'}</span></div>${membersMarkup(t.members,true,t.id)}${planSummary(t.plan)}${p!=='plan'&&p!=='lobby'?fulfillmentSummary(t.fulfillment):''}${['plan','fulfill'].includes(p)&&!ready?`<div class="teamactions"><button type="button" class="small" data-action="fill" data-team="${t.id}" ${disabled(false)}>规则补齐本组</button></div>`:''}${last?`<details data-group="${t.id}" ${expanded.has(t.id)?'open':''}><summary>查看已完成销售季与成本</summary>${resultMarkup(t.summary,t.history)}</details>`:''}</section>`;}
+  function teacherComparison(){const target=view.room.serviceTarget||.9;const sorted=[...view.teams].sort((a,b)=>{const am=a.summary.onTimeRate>=target,bm=b.summary.onTimeRate>=target;return Number(bm)-Number(am)||a.summary.totalCost-b.summary.totalCost;});return `<section class="panel resultsection"><div class="sectionhead"><h2>${view.room.phase==='finished'?'四季结果':'截至本季的结果'}</h2><span class="pill">服务达标优先</span></div><div class="scrolltable"><table><thead><tr><th>小组</th><th>90%服务门槛</th><th>按期满足率</th><th>总成本</th><th>未满足</th><th>余料</th><th>规则辅助</th></tr></thead><tbody>${sorted.map(t=>`<tr><td>${esc(t.name)}</td><td>${t.summary.onTimeRate>=target?'已达标':'未达标'}</td><td>${pct(t.summary.onTimeRate)}</td><td>${fmt(t.summary.totalCost)}</td><td>${fmt(t.summary.shortage)}</td><td>${fmt(t.summary.unused)}</td><td>${t.summary.assisted}</td></tr>`).join('')}</tbody></table></div><p class="helper">服务门槛单独判断，成本按同一规则独立核算。未达标小组即使金额低，也不能直接判为最优。中途结果仅覆盖已完成季。</p></section>`;}
+  function studentView(){const r=view.room,t=view.team,y=view.you;const head=hero(`${t.name} · ${y.role==='captain'?'组长决策台':'观察员席'}`,`${y.nickname}，${y.role==='captain'?'先与全组协商，再提交一套方案。':'你可以实时查看同组方案和结果，由组长提交决策。'}`,r.replay?'同需求练习':'同组实时协作');const members=`<section class="panel" style="margin-bottom:20px"><div class="sectionhead"><h3>${esc(r.title)} · 房间${esc(r.code)}</h3><button type="button" class="quiet small" data-action="switch-room">切换课堂</button></div>${membersMarkup(t.members)}</section>`;if(r.phase==='lobby')return head+members+`<section class="panel waiting"><h2>已加入小组，等待教师开始。</h2><p>4季各自独立。请在看到真实订单前讨论库存形态、数量、成品配比与配置产能。</p><span class="pill teal">${y.role==='captain'?'组长可提交决策':'观察员只读'}</span></section>`;let content='';if(r.phase==='plan')content=t.plan?`<section class="panel"><div class="locked"><strong>本季备货方案已锁定，等待全班统一揭示。</strong><p class="helper">教师揭示前，组长可撤回；订单揭示后备货不能修改。</p></div>${planSummary(t.plan)}${y.role==='captain'?`<button type="button" data-action="withdraw" ${disabled(false)} style="margin-top:15px">撤回并修改备货</button>`:''}</section>`:y.role==='captain'?planForm():`<section class="panel waiting"><h2>与组长讨论备货方案。</h2><p>当前真实需求隐藏。组长提交后，方案会实时出现在这里。</p></section>`;else if(r.phase==='fulfill')content=t.fulfillment?`<section class="panel"><div class="locked"><strong>履约方案已锁定，等待教师统一结算。</strong></div>${planSummary(t.plan)}${fulfillmentSummary(t.fulfillment)}${fulfillmentPreviewHtml(t.plan,t.fulfillment)}${y.role==='captain'?`<button type="button" data-action="withdraw" ${disabled(false)} style="margin-top:15px">撤回并修改履约</button>`:''}</section>`:y.role==='captain'?fulfillmentForm():`<section class="panel"><h2>真实订单已揭示，讨论可行分配。</h2>${planSummary(t.plan)}<p class="helper">组长选择A/B交付与配送。观察员无法更改或提交。</p></section>`;else content=`<section class="panel"><div class="sectionhead"><h2>${r.phase==='finished'?'四季挑战完成':'本季已结算'}</h2><span class="pill teal">${r.phase==='finished'?'综合复盘':'等待下一季'}</span></div>${resultMarkup(t.summary,t.history)}${r.phase==='finished'?comparisonMarkup()+`<button type="button" data-action="print" style="margin-top:15px">打印小组复盘</button>`:'<p class="helper">下一季将重置库存与产能，继续检验推拉边界。教师开始后本页自动更新。</p>'}</section>`;return head+members+timeline()+caseMarkup()+`${r.replay?'<div class="notice">同需求重玩是练习，已有记忆与学习效应，不能作因果实验。</div>':''}`+content;}
+  function defaultPlan(){return {buffer:'generic',quantity:String(view.case.forecast.total),stockA:String(view.case.forecast.a),capacity:'80',reason:''};}
+  function planForm(){const d={...defaultPlan(),...(drafts[draftKey()]||{})},c=constants();return `<div class="board"><section class="panel"><div class="sectionhead"><h2>决定接单前准备什么。</h2><span class="pill">组长操作</span></div><form id="planForm"><div class="formgrid"><div class="field span2"><label for="buffer">库存形态／推拉边界</label><select id="buffer">${c.buffers.map(b=>`<option value="${esc(b.id)}" ${b.id===d.buffer?'selected':''}>${esc(b.name)} · 准备${b.preparedUnitCost}/件</option>`).join('')}</select></div><div class="field"><label for="quantity">备货总量（0—200件）</label><input id="quantity" type="number" inputmode="numeric" min="0" max="200" step="1" required value="${esc(d.quantity)}"></div><div class="field" id="capacityField"><label for="capacity">每批配置产能</label><select id="capacity">${c.capacities.map(p=>`<option value="${p.units}" ${String(p.units)===String(d.capacity)?'selected':''}>${p.units}件／批 · 预留费${p.fixedCost}</option>`).join('')}</select></div><div class="field span2" id="stockAField"><label for="stockA">成品中A的件数（B＝总量−A）</label><input id="stockA" type="number" inputmode="numeric" min="0" max="200" step="1" value="${esc(d.stockA)}"><p class="helper">成品配比在真实订单揭示前锁定，A与B不能相互转换。</p></div><div class="field span2"><label for="planReason">方案理由（可选，200字以内）</label><textarea id="planReason" maxlength="200" placeholder="为什么选这一步作为库存边界？">${esc(d.reason)}</textarea></div></div><div class="formfoot"><button type="submit" id="planSubmit" class="primary" ${disabled(false)}>锁定本季备货方案</button><button type="button" data-action="suggest-plan" ${disabled(false)}>填入固定规则建议</button></div><p class="error" id="formError"></p></form></section><aside class="panel"><h2>备货与交期预览</h2><div id="planPreview" class="preview"></div><div class="notice">真实需求隐藏。此处展示备货投入与时间窗口，不能预报最终成本或最优选择。</div></aside></div>`;}
+  function normalizedFormPlan(){const d=formData('plan'),q=Number(d.quantity),stockA=Number(d.stockA),cap=Number(d.capacity);if(d.quantity.trim()===''||!Number.isInteger(q)||q<0||q>200)throw new Error('备货总量须为0—200的整数。');if(d.buffer==='finished'&&(d.stockA.trim()===''||!Number.isInteger(stockA)||stockA<0||stockA>q))throw new Error('成品A数量须为0到备货总量的整数。');return {buffer:d.buffer,quantity:d.buffer==='none'?0:q,stockA:d.buffer==='finished'?stockA:0,capacity:['raw','generic'].includes(d.buffer)?cap:40,reason:d.reason.trim()};}
+  function capacityPreview(plan,shipping){const c=constants(),ship=c.shipping.find(s=>s.id===shipping),b=c.buffers.find(s=>s.id===plan.buffer),actual=view.case.actual;const base=plan.buffer==='raw'?c.genericProcessingDays:plan.buffer==='none'?c.procurementDays+c.genericProcessingDays:0;const batches=Math.max(0,Math.floor((view.case.deadline-ship.days-base)/c.configurationDays));const capacityUnits=['finished','none'].includes(plan.buffer)?null:plan.capacity*batches;let maxUnits=plan.buffer==='finished'?(ship.days<=view.case.deadline?plan.quantity:0):plan.buffer==='none'?0:Math.min(plan.quantity,capacityUnits);if(actual)maxUnits=Math.min(maxUnits,actual.a+actual.b);return {ship,buffer:b,baseDays:base,batches,capacityUnits,maxUnits,firstDeliveryDays:base+(plan.buffer==='finished'?0:c.configurationDays)+ship.days};}
+  function costRows(costs){return Object.entries(COST_LABELS).map(([key,label])=>`<div class="costrow ${key==='total'?'total':''}"><span>${label}</span><strong>${fmt(costs[key])}</strong></div>`).join('');}
+  function planPreviewHtml(p){const c=constants(),b=c.buffers.find(x=>x.id===p.buffer),fee=['raw','generic'].includes(p.buffer)?c.capacities.find(x=>x.units===p.capacity).fixedCost:0;return `<div class="stats"><div class="stat"><span class="label">准备费</span><b>${fmt(p.quantity*b.preparedUnitCost)}</b><small>${p.quantity}件 × ${b.preparedUnitCost}</small></div><div class="stat"><span class="label">产能预留费</span><b>${fmt(fee)}</b><small>每季固定金额</small></div></div>${p.buffer==='finished'?`<div class="mutedbox"><b>成品配比：A ${p.stockA} / B ${p.quantity-p.stockA}</b><p>无接单后配置时间；需求配比变化可能留下某一类成品。</p></div>`:p.buffer==='none'?'<div class="notice">不备货没有准备费，但本组在当前交期内无法从零采购并交货。</div>':`<p class="helper">${p.buffer==='raw'?'接单后加工4天 + ':''}每批配置2天，交付配置费${b.configurationUnitCost}/件。</p>`}<div class="scrolltable"><table><thead><tr><th>配送方案</th><th>首批用时</th><th>按期数量上限</th></tr></thead><tbody>${c.shipping.map(s=>{const x=capacityPreview(p,s.id);return `<tr><td>${esc(s.name)} · ${s.unitCost}/件</td><td>${x.firstDeliveryDays}天</td><td>${fmt(x.maxUnits)}件</td></tr>`;}).join('')}</tbody></table></div><p class="helper">上限同时受备货量与时间窗口限制；真实需求尚未知，成品还受各品类配比限制。金额为课堂模拟成本单位。</p>`;}
+  function fulfillmentForm(){const d={a:'0',b:'0',shipping:'standard',reason:'',...(drafts[draftKey()]||{})},c=constants();return `<div class="board"><section class="panel"><h2>在期限内交付哪些订单？</h2>${planSummary(view.team.plan)}<form id="fulfillmentForm" style="margin-top:18px"><div class="allocation"><div class="field"><label for="deliveryA">交付 A（需求${fmt(view.case.actual.a)}）</label><input id="deliveryA" type="number" inputmode="numeric" min="0" max="${view.case.actual.a}" step="1" required value="${esc(d.a)}"></div><div class="field"><label for="deliveryB">交付 B（需求${fmt(view.case.actual.b)}）</label><input id="deliveryB" type="number" inputmode="numeric" min="0" max="${view.case.actual.b}" step="1" required value="${esc(d.b)}"></div></div><div class="field" style="margin-top:16px"><label for="shipping">配送方式</label><select id="shipping">${c.shipping.map(s=>`<option value="${esc(s.id)}" ${s.id===d.shipping?'selected':''}>${esc(s.name)} · ${s.days}天 · ${s.unitCost}/件</option>`).join('')}</select></div><div class="field" style="margin-top:16px"><label for="fulfillReason">履约理由（可选，200字以内）</label><textarea id="fulfillReason" maxlength="200">${esc(d.reason)}</textarea></div><div class="formfoot"><button type="submit" id="fulfillmentSubmit" class="primary" ${disabled(false)}>锁定本季履约方案</button><button type="button" data-action="suggest-fulfill" ${disabled(false)}>按需求比例填入可行建议</button></div><p class="error" id="formError"></p></form></section><aside class="panel"><h2>可行性与成本预览</h2><div id="fulfillmentPreview" class="preview"></div><p class="helper">超出需求、备货、品类库存或期限产能的分配会被拒绝，不会自动截断。先检查90%服务门槛，再比较金额。</p></aside></div>`;}
+  function fulfillmentValue(){const d=formData('fulfill');if(d.a.trim()===''||d.b.trim()==='')throw new Error('请明确填写A、B交付数量，0也需要填写。');return {a:Number(d.a),b:Number(d.b),shipping:d.shipping,reason:d.reason.trim()};}
+  function evaluationPreview(p,f){const c=constants(),d=view.case.actual,x=capacityPreview(p,f.shipping);if(!Number.isInteger(f.a)||!Number.isInteger(f.b)||f.a<0||f.b<0)throw new Error('A、B交付数量须为非负整数。');if(f.a>d.a||f.b>d.b)throw new Error('交付数量不能超过各品类真实需求。');if(f.a+f.b>p.quantity)throw new Error('交付总量不能超过备货量。');if(p.buffer==='finished'&&(f.a>p.stockA||f.b>p.quantity-p.stockA))throw new Error('交付数量超出已锁定的成品A/B库存。');if(f.a+f.b>x.maxUnits)throw new Error(`所选配送下，按期可交付上限为${x.maxUnits}件。请减少分配或比较加急配送。`);const delivered=f.a+f.b,shortage=d.a+d.b-delivered,unused=p.quantity-delivered,fee=['raw','generic'].includes(p.buffer)?c.capacities.find(v=>v.units===p.capacity).fixedCost:0;const costs={preparation:p.quantity*x.buffer.preparedUnitCost,configuration:delivered*x.buffer.configurationUnitCost,reservation:fee,shipping:delivered*x.ship.unitCost,disposal:unused*c.disposalUnitCost,shortage:shortage*c.shortageUnitCost};costs.total=Object.values(costs).reduce((n,v)=>n+v,0);return {delivered,shortage,unused,onTimeRate:delivered/(d.a+d.b),costs,capacityInfo:x};}
+  function fulfillmentPreviewHtml(p,f){const x=capacityPreview(p,f.shipping);let output=`<div class="stats"><div class="stat"><span class="label">首批交付用时</span><b>${x.firstDeliveryDays}天</b><small>期限${view.case.deadline}天</small></div><div class="stat"><span class="label">按期数量上限</span><b>${fmt(x.maxUnits)}</b><small>${x.capacityUnits===null?'受备货、需求和品类限制':x.batches+'批 × '+p.capacity+'件，且受备货限制'}</small></div></div>`;try{const r=evaluationPreview(p,f);output+=`<p class="capacitynote">分配可行 · 本季按期满足率 ${pct(r.onTimeRate)} · ${r.onTimeRate>=.9?'达到90%门槛':'尚未达到90%门槛'}</p><p class="helper">交付${r.delivered}件；流失${r.shortage}件；余料${r.unused}件。</p><div style="margin-top:13px">${costRows(r.costs)}</div>`;}catch(error){output+=`<p class="error">${esc(error.message)}</p>`;}return output;}
+  function updatePreview(){if($('planForm')){const raw=formData('plan'),finished=raw.buffer==='finished',usesCapacity=['raw','generic'].includes(raw.buffer);$('stockAField').classList.toggle('hidden',!finished);$('stockA').disabled=!finished;$('stockA').required=finished;$('capacityField').classList.toggle('hidden',!usesCapacity);$('capacity').disabled=!usesCapacity;$('quantity').disabled=raw.buffer==='none';if(raw.buffer==='none')$('quantity').value='0';try{$('planPreview').innerHTML=planPreviewHtml(normalizedFormPlan());}catch(error){$('planPreview').innerHTML=`<p class="error">${esc(error.message)}</p>`;}}if($('fulfillmentForm')){try{$('fulfillmentPreview').innerHTML=fulfillmentPreviewHtml(view.team.plan,fulfillmentValue());}catch(error){$('fulfillmentPreview').innerHTML=`<p class="error">${esc(error.message)}</p>`;}}}
+  function historyChart(history){if(!history.length)return '';const w=650,h=185,max=Math.max(1,...history.map(e=>e.result.costs.total)),base=155,bar=80,gap=(w-90)/history.length;return `<div class="legend"><span><i style="background:#95004d"></i>每季总成本</span><span>柱上数字为按期满足率，分别解释金额与服务。</span></div><svg class="chart" viewBox="0 0 ${w} ${h}" role="img" aria-label="各销售季成本与按期满足率">${history.map((e,i)=>{const x=50+i*gap,height=110*e.result.costs.total/max;return `<rect x="${x}" y="${base-height}" width="${bar}" height="${height}" rx="5" fill="#95004d"/><text x="${x+bar/2}" y="${base-height-8}" text-anchor="middle" font-size="12" fill="#b14f65">${pct(e.result.onTimeRate)}</text><text x="${x+bar/2}" y="178" text-anchor="middle" font-size="12" fill="#786c74">第${e.season}季 · ${fmt(e.result.costs.total)}</text>`;}).join('')}</svg>`;}
+  function resultMarkup(s,history){if(!history.length)return '<p class="helper">完成第1季后显示结果。</p>';return `<div class="resultcards"><div class="stat ${s.onTimeRate>=.9?'teal':'wine'}"><span class="label">累计按期满足率</span><b>${pct(s.onTimeRate)}</b><small>${s.onTimeRate>=.9?'达到90%服务门槛':'未达到90%服务门槛'}</small></div><div class="stat"><span class="label">总成本</span><b>${fmt(s.totalCost)}</b><small>独立核算金额</small></div><div class="stat"><span class="label">未满足／流失</span><b>${fmt(s.shortage)}</b><small>件，不延期</small></div><div class="stat"><span class="label">未用备货</span><b>${fmt(s.unused)}</b><small>件，无残值</small></div></div>${historyChart(history)}<div class="scrolltable"><table><thead><tr><th>销售季</th><th>备货形态</th><th>备货</th><th>真实A/B</th><th>交付A/B</th><th>服务率</th><th>总成本</th><th>辅助次数</th></tr></thead><tbody>${history.map(e=>`<tr><td>第${e.season}季</td><td>${esc(BUFFERS[e.result.plan.buffer])}</td><td>${e.result.plan.quantity}</td><td>${e.result.demand.a}/${e.result.demand.b}</td><td>${e.result.fulfillment.a}/${e.result.fulfillment.b}</td><td>${pct(e.result.onTimeRate)}</td><td>${fmt(e.result.costs.total)}</td><td>${e.assisted}</td></tr>`).join('')}</tbody></table></div><div class="resultsection"><h3>累计成本构成</h3>${costRows(s.costs)}</div><p class="helper">累计按期满足率＝累计交付÷累计真实需求，不是简单平均各季百分比。规则辅助共${s.assisted}次；${s.mismatch?'成品配比造成的错配累计'+fmt(s.mismatch)+'件。':''}各季库存重置，余料只计处置费，准备费不重复叠加。</p>${history.map(e=>`<details style="margin-top:12px"><summary class="helper">第${e.season}季解释与边界</summary>${(e.result.explanation||[]).map(t=>`<p class="helper">${esc(t)}</p>`).join('')}</details>`).join('')}`;}
+  function comparisonMarkup(){if(!view.comparisons.length)return '';const old=view.comparisons[view.comparisons.length-1].summary,s=view.team.summary;return `<div class="resultsection"><h3>同需求练习的结果记录</h3><div class="compare"><div><span class="eyebrow">上一次</span><strong>${pct(old.onTimeRate)}</strong><p>总成本 ${fmt(old.totalCost)}</p></div><div><span class="eyebrow">本次练习</span><strong>${pct(s.onTimeRate)}</strong><p>总成本 ${fmt(s.totalCost)}</p></div></div><p class="helper">比较服务达标情况与成本构成，解释你改变了哪些决策。重玩有记忆与学习效应，不能据此证明某个策略的因果效果。</p></div>`;}
+  function suggestPlan(){const d=view.case.deadline,f=view.case.forecast;return {buffer:d<=2?'finished':d>=8?'raw':'generic',quantity:f.total,stockA:d<=2?f.a:0,capacity:d<=2?40:f.total>80?120:f.total>40?80:40,reason:'课堂固定规则：按预测总量准备，先检查顾客等待时间；这不是最优方案。'};}
+  function suggestFulfillment(){const p=view.team.plan,d=view.case.actual,shipping=$('shipping').value,x=capacityPreview(p,shipping),demandA=p.buffer==='finished'?Math.min(d.a,p.stockA):d.a,demandB=p.buffer==='finished'?Math.min(d.b,p.quantity-p.stockA):d.b,total=demandA+demandB,served=Math.min(x.maxUnits,total);let a=0,b=0;if(total&&served){const exactA=served*demandA/total,exactB=served*demandB/total;a=Math.floor(exactA);b=Math.floor(exactB);let left=served-a-b;while(left>0){if(a<demandA&&(b>=demandB||exactA-a>=exactB-b))a++;else b++;left--;}}return {a,b,shipping,reason:'课堂固定规则：在库存、交期和产能允许范围内，按可服务需求比例分配。'};}
+  async function teacherAction(action,extra={}){const success=await mutate('/api/action',{code,runId:view.room.runId,season:view.room.season,action,...extra},hostToken);if(success&&action==='fill')notify('仅补齐未提交决策，规则辅助已记入复盘。');}
+  async function download(type){try{const path='/api/'+(type==='csv'?'export':'backup')+'?code='+encodeURIComponent(code);let blob;if(offline){const value=await api(path,undefined,hostToken);blob=new Blob([type==='csv'?value:JSON.stringify(value,null,2)],{type:type==='csv'?'text/csv;charset=utf-8':'application/json;charset=utf-8'});}else{const response=await fetch(path,{headers:{Authorization:'Bearer '+hostToken},cache:'no-store'});if(!response.ok){const j=await response.json();throw new Error(j.error);}blob=await response.blob();}const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`PushPull_${code}_第${view.room.season}季.${type==='csv'?'csv':'json'}`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);notify(type==='csv'?'已导出已完成销售季记录。':'已下载进度备份，请由教师保存，不分享给学生。');}catch(error){notify(error.message);}}
+  async function switchMode(next){const roomCode=view?.room.code||code||stored(KEYS.active,'');resetContext(next,next==='student'?roomCode:'',next==='student'?(sessions[roomCode]||''):'');if(next==='student'){if(token)await refresh();else if(code)await lookupRoom(code);}else{if(offline&&roomCode)code=roomCode;await refresh();}}
+  $('app').addEventListener('submit',async event=>{event.preventDefault();if(busy)return;const form=event.target;
+    if(form.id==='lookupForm'){capture();await lookupRoom($('roomCode').value.trim());}
+    if(form.id==='joinForm'){const context=epoch,body={code:lookup.code,teamId:Number($('joinTeam').value),role:$('memberRole').value,nickname:$('nickname').value.trim()};capture();busy=true;render();try{const result=await api('/api/join',body,'');if(context!==epoch)return;token=result.token;code=body.code;sessions[code]=token;const saved=write(KEYS.sessions,sessions);write(KEYS.active,code);accept(result.view);if(!saved)notify('浏览器无法保存身份，请保持页面打开；换设备时需教师释放身份。');}catch(error){if(context===epoch){entryError=error.status?error.message:'是否加入尚未确认。重连后查看小组；身份被占用时请联系教师。';await lookupRoom(body.code,false);}}finally{busy=false;if(context===epoch)render();}}
+    if(form.id==='teacherLogin'){const context=epoch,candidate=$('teacherKey').value.trim();try{const result=await api('/api/rooms',undefined,candidate);if(context!==epoch||mode!=='teacher')return;hostToken=candidate;rooms=result.rooms;write(KEYS.teacher,hostToken);teacherError='';render();}catch(error){if(context!==epoch||mode!=='teacher')return;hostToken='';teacherError=error.message;render();}}
+    if(form.id==='createForm'){capture();const success=await mutate('/api/rooms',{title:$('roomTitle').value.trim(),teams:Number($('teamCount').value)},hostToken);if(success)write(KEYS.active,code);}
+    if(form.id==='planForm'){try{const plan=normalizedFormPlan();capture();if(await mutate('/api/plan',{runId:view.room.runId,season:view.room.season,plan}))notify('本季备货方案已保存。等待教师统一揭示真实订单。');}catch(error){if($('formError'))$('formError').textContent=error.message;}}
+    if(form.id==='fulfillmentForm'){try{const fulfillment=fulfillmentValue();evaluationPreview(view.team.plan,fulfillment);capture();if(await mutate('/api/fulfill',{runId:view.room.runId,season:view.room.season,fulfillment}))notify('履约方案已保存，等待教师统一结算。');}catch(error){if($('formError'))$('formError').textContent=error.message;}}
+  });
+  $('app').addEventListener('input',event=>{if(event.target.closest('#planForm,#fulfillmentForm')){capture();updatePreview();}});
+  $('app').addEventListener('change',event=>{if(event.target.closest('#planForm,#fulfillmentForm')){capture();updatePreview();}if(event.target.id==='joinTeam'){capture();savedFields.joinTeam=event.target.value;const t=lookup.teams.find(t=>String(t.id)===event.target.value);savedFields.memberRole=t.captain?'observer':'captain';render(true);}if(event.target.id==='networkAddress'){chosenUrl=event.target.value;$('studentUrl').value=shareUrl();}});
+  $('app').addEventListener('click',async event=>{const button=event.target.closest('[data-action]');if(!button||button.disabled||busy)return;const action=button.dataset.action,teamId=Number(button.dataset.team);
+    if(action==='teacher-entry')await switchMode('teacher');if(action==='student-entry'||action==='offline-captain')await switchMode('student');
+    if(action==='open-room'){resetContext('teacher',button.dataset.code);await refresh();}if(action==='room-list'){resetContext('teacher');await refresh();}
+    if(action==='switch-room'){const old=code;resetContext('student',old);await lookupRoom(old);}
+    if(action==='copy-link'){try{await navigator.clipboard.writeText(shareUrl());notify('已复制学生链接。');}catch{$('studentUrl').select();notify('请复制已选中的学生链接。');}}
+    if(action==='start'){const missing=view.teams.filter(t=>!t.members.some(m=>m.role==='captain')).length;if(!missing||confirm(`仍有${missing}组未加入组长。现在开始？稍后可加入或使用教师规则补齐。`))await teacherAction('start');}
+    if(action==='reveal'&&confirm('所有组备货已提交。现在统一揭示真实订单？揭示后本季备货不能修改。'))await teacherAction('reveal');
+    if(action==='settle'&&confirm('现在结算所有组本季结果？履约分配将不能修改，未满足订单流失，余料本季处置。'))await teacherAction('settle');
+    if(action==='next')await teacherAction('next');
+    if(action==='fill'||action==='fill-all'){const name=action==='fill'?view.teams.find(t=>t.id===teamId).name:'所有尚未提交小组';if(confirm(`使用固定课堂规则补齐${name}的${view.room.phase==='plan'?'备货':'履约'}？已锁定方案保留，并记录规则辅助次数。`))await teacherAction('fill',action==='fill'?{teamId}:{});}
+    if(action==='release'){const t=view.teams.find(t=>t.id===teamId),m=t.members.find(m=>m.token===button.dataset.member);if(m&&confirm(`释放${t.name}成员${m.nickname}（${m.role==='captain'?'组长':'观察员'}）？原浏览器身份失效，已提交方案仍保留。`))await teacherAction('release',{teamId,tokenOfMember:m.token});}
+    if(action==='restart'&&confirm('保留结果，使用相同四季需求开始练习重玩？组长和观察员身份保留。重玩包含记忆与学习效应，不能作因果实验。'))await teacherAction('restart');
+    if(action==='withdraw')await mutate('/api/withdraw',{runId:view.room.runId,season:view.room.season});
+    if(action==='suggest-plan'){const p=suggestPlan();$('buffer').value=p.buffer;$('quantity').value=p.quantity;$('stockA').value=p.stockA;$('capacity').value=p.capacity;$('planReason').value=p.reason;capture();updatePreview();notify('已填入固定规则建议，你仍可修改并决定是否提交。');}
+    if(action==='suggest-fulfill'){const f=suggestFulfillment();$('deliveryA').value=f.a;$('deliveryB').value=f.b;$('fulfillReason').value=f.reason;capture();updatePreview();notify('已填入当前配送方式下的可行比例建议。');}
+    if(action==='csv'||action==='backup')await download(action);if(action==='print')window.print();
+  });
+  $('identityButton').addEventListener('click',()=>{if(!busy)switchMode(mode==='teacher'?'student':'teacher');});
+  $('rulesButton').addEventListener('click',()=>$('rulesDialog').showModal());$('closeRules').addEventListener('click',()=>$('rulesDialog').close());
+  window.addEventListener('online',()=>refresh());window.addEventListener('offline',()=>{if(!offline){connection(false);render();}});document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();});
+  async function boot(){try{health=await api('/api/health',undefined,'');render();if(token||mode==='teacher'&&hostToken)await refresh();else if(code)await lookupRoom(code);}catch(error){connection(false);const message=error.message||'无法载入课堂，请检查存档或教师连接。';if(mode==='teacher')teacherError=message;else entryError=message;render();notify(message);}setInterval(refresh,1000);}
+  boot();
+})();
+
+</script>
+</body>
+</html>
